@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShopHub | Premium Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+    --bg: #f6f5f2;
+    --surface: #ffffff;
+    --muted: #6a6a6a;
+    --text: #1f1f22;
+    --accent: #d86f00;
+    --line: #e6e4df;
+    --header-bg: #faf9f6e8;
+    --input-bg: #fff;
+  }
+  [data-theme="dark"] {
+    --bg: #101010;
+    --surface: #161616;
+    --muted: #a3a3a3;
+    --text: #f5f5f5;
+    --accent: #e07a12;
+    --line: #2a2a2a;
+    --header-bg: #131313e6;
+    --input-bg: #1b1b1b;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family:
+      Inter,
+      system-ui,
+      -apple-system,
+      Segoe UI,
+      Roboto,
+      sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    width: 100%;
+    height: 100%;
+  }
+  html {
+    width: 100%;
+    height: 100%;
+  }
+      .brand-serif {
+        font-family: "Times New Roman", Georgia, serif;
+        letter-spacing: 0.04em;
+      }
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--header-bg);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      .brand-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #1e1e1e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #f6f6f6;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        border: 1px solid #2b2b2b;
+      }
+      .brand-word {
+        font-size: 48px;
+        line-height: 1;
+      }
+      .theme-toggle {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+      .account-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--text);
+        display: grid;
+        place-items: center;
+      }
+      .account-btn:hover {
+        background: color-mix(in srgb, var(--surface) 90%, transparent);
+      }
+      .container {
+        width: min(1180px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 500px;
+        border-bottom: 1px solid var(--line);
+      }
+      .hero-copy {
+        padding: 92px 54px;
+        background: color-mix(in srgb, var(--bg) 85%, #fff 15%);
+      }
+      .hero-art {
+        background:
+          linear-gradient(
+            color-mix(in srgb, var(--line) 70%, transparent) 1px,
+            transparent 1px
+          ),
+          linear-gradient(
+            90deg,
+            color-mix(in srgb, var(--line) 70%, transparent) 1px,
+            transparent 1px
+          );
+        background-size: 36px 36px;
+      }
+      .pill-btn {
+        border: none;
+        border-radius: 999px;
+        padding: 13px 28px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .pill-btn.dark {
+        background: #1a1a1a;
+        color: #fff;
+        border: 1px solid #2e2e2e;
+      }
+      .pill-btn.dark:hover {
+        transform: translateY(-1px);
+      }
+      .pill-btn.light {
+        background: #fff;
+        color: var(--accent);
+      }
+      .feature-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        padding: 38px 0;
+      }
+      .feature-card {
+        text-align: center;
+        padding: 10px 14px;
+      }
+      .feature-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 14px;
+        background: #3a1f0c;
+        color: #ffb347;
+        font-size: 24px;
+      }
+      .shop-layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 24px;
+        margin-top: 38px;
+      }
+      .filters,
+      .collection-box,
+      .product-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .filters {
+        padding: 22px;
+        height: fit-content;
+      }
+      .filters input,
+      .filters select {
+        width: 100%;
+        border: 1px solid var(--line);
+        background: var(--input-bg);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .filters h3 {
+        margin: 0 0 8px;
+        font-size: 31px;
+      }
+      .search-wrap {
+        position: relative;
+        margin-bottom: 12px;
+      }
+      .search-wrap input {
+        padding-left: 42px;
+        margin: 0;
+      }
+      .search-ico {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+      }
+      .filter-actions {
+        margin-top: 8px;
+        display: grid;
+        gap: 10px;
+      }
+      .sort-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 10px;
+      }
+      #productsGrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 16px;
+      }
+      .product-card {
+        overflow: hidden;
+      }
+      .product-thumb {
+        aspect-ratio: 4/3;
+        background: #f0efe9;
+      }
+      .product-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .product-content {
+        padding: 12px;
+      }
+      .muted2 {
+        color: var(--muted);
+      }
+      .chip {
+        border: 1px solid #ddd8ce;
+        border-radius: 999px;
+        padding: 5px 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .btn {
+        border: 1px solid #ddd8ce;
+        background: #fff;
+        color: #333;
+        border-radius: 999px;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+
+      [data-theme="dark"] .btn {
+        border-color: var(--line);
+        background: var(--input-bg);
+        color: var(--text);
+      }
+      [data-theme="dark"] .hero-copy {
+        background: #121212;
+      }
+      [data-theme="dark"] .hero-art {
+        opacity: 0.35;
+      }
+      [data-theme="dark"] .collection-box {
+        background: #0f0f0f;
+      }
+      .btn-primary {
+        background: #1a1a1a;
+        border-color: #2e2e2e;
+        color: #fff;
+      }
+      .promo {
+        margin-top: 58px;
+        background: var(--accent);
+        color: #fff;
+        text-align: center;
+        padding: 72px 24px;
+      }
+      .site-footer {
+        background: #121317;
+        color: #e4e4e4;
+        margin-top: 0;
+      }
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 28px;
+        padding: 50px 0 24px;
+      }
+      .footer-grid a {
+        color: #cfcfcf;
+        text-decoration: none;
+        display: block;
+        margin: 8px 0;
+        font-size: 14px;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.62);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+      }
+      .backdrop.show {
+        display: flex !important;
+      }
+      #cartDrawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100%;
+        width: 400px;
+        max-width: 90%;
+        background: var(--surface);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        z-index: 2000;
+        padding: 2rem;
+        border-left: 1px solid var(--line);
+        color: var(--text);
+      }
+      #cartDrawer.show {
+        transform: translateX(0);
+      }
+      .glass {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      #accountDropdown {
+  background: var(--surface);
+  color: var(--text);
+}
+
+#accountDropdown a {
+  color: var(--muted);
+}
+
+#accountDropdown a:hover {
+  color: var(--text);
+}
+
+[data-theme="dark"] #accountDropdown a {
+  color: #a3a3a3;
+}
+
+[data-theme="dark"] #accountDropdown a:hover {
+  color: #f5f5f5;
+}
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .shop-layout {
+          grid-template-columns: 1fr;
+        }
+        .feature-row {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero-copy {
+          padding: 62px 26px;
+        }
+        .container {
+          width: min(1180px, calc(100% - 28px));
+        }
+        .brand-word {
+          font-size: 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div
+        class="container"
+        style="
+          height: 78px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        "
+      >
+        <img
+          src="./src/assets/ishine-icon-transparent.png"
+          alt="IshineAccesories"
+          class="w-20 h-20 ml-20 rounded-lg"
+        />
+        <nav class="md:flex items-center gap-8 text-sm muted2">
+          <button id="navShopBtn2" class="transition-colors muted2">
+            Mağaza
+          </button>
+          <button id="navAdminBtn" class="transition-colors muted2">
+            Admin Panel
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <button
+            id="themeToggle"
+            type="button"
+            class="theme-toggle"
+            aria-label="Switch to dark mode"
+            title="Toggle theme"
+          >
+            ☾
+          </button>
+          <button
+            id="navAdminBtnGhost"
+            class="transition-colors"
+            aria-hidden="true"
+          ></button>
+          <!-- replace the current authBtn anchor with this block -->
+          <div class="relative">
+            <!-- Login link (shown when not logged in) -->
+            <a
+              id="authBtn"
+              href="./src/pages/auth/login.html"
+              class="btn"
+              style="font-size: 12px"
+            >
+              <span id="authBtnLabel">Giriş / Qeydiyyat</span>
+            </a>
+
+            <!-- Account button + dropdown (shown when logged in) -->
+            <div id="accountWrap" class="hidden relative">
+              <button
+                id="accountBtn"
+                type="button"
+                class="account-btn transition-colors"
+                aria-haspopup="true"
+                aria-expanded="false"
+                title="Hesabım"
+              >
+                <!-- person icon -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+              </button>
+
+              <div
+                id="accountDropdown"
+                class="hidden absolute right-0 mt-2 w-64 border border-white/10 rounded-lg p-3 shadow-lg z-50 text-sm"
+                style="background: var(--surface);"
+              >
+                <div
+                  id="accountEmail"
+                  class="text-slate-200 truncate"
+                  title=""
+                ></div>
+                <div class="mt-3 space-y-1">
+                  <a
+                    href="/profile"
+                    class="block text-slate-300 hover:text-white"
+                    >Profil</a
+                  >
+                  <a
+                    href="/orders"
+                    class="block text-slate-300 hover:text-white"
+                    >Sifarişlərim</a
+                  >
+                </div>
+                <div class="mt-3">
+                  <button
+                    id="logoutBtn"
+                    class="btn btn-sm w-full bg-red-600 hover:bg-red-700"
+                  >
+                    Çıxış
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button
+            id="cartBtn"
+            class="relative p-2 rounded-full transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="8" cy="21" r="1" />
+              <circle cx="19" cy="21" r="1" />
+              <path
+                d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+              />
+            </svg>
+            <span
+              id="cartBadge"
+              class="hidden absolute -top-1 -right-1 bg-blue-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-[#0f172a]"
+              >0</span
+            >
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-10">
+      <section id="viewShop">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1
+              class="brand-serif"
+              style="font-size: 74px; line-height: 0.95; margin: 0 0 24px"
+            >
+              Parıldamaq Sənin Stilindir <br />
+            </h1>
+            <p
+              class="muted2"
+              style="max-width: 520px; font-size: 31px; margin: 0 0 30px"
+            >
+              Tərzinizi tamamlayacaq və sizə xüsusi bir toxunuş qatacaq ən dəbli
+              aksesuarları kəşf edin.
+            </p>
+            <button id="ctaBrowse" class="pill-btn dark">
+              Kolleksiyaya Bax →
+            </button>
+          </div>
+          <img
+            src="src/assets/first.jpeg"
+            alt="Hero Image"
+            class="w-full max-h-[520px] object-cover rounded-2xl shadow-xl"
+          />
+          <div class="hero-art"></div>
+        </div>
+
+        <div class="container feature-row">
+          <article class="feature-card">
+            <div class="feature-icon">✧</div>
+            <h3>Yüksək Keyfiyyət</h3>
+            <p class="muted2">
+              Yalnız ən incə materiallar və keyfiyyət yoxlanışından keçmiş
+              məhsullar.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🛡</div>
+            <h3>Güvənli Alış-veriş</h3>
+            <p class="muted2">
+              Sifarişlərinizdə tam müştəri məmnuniyyəti və dəstək zəmanəti.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <h3>Sürətli Çatdırılma</h3>
+            <p class="muted2">
+              Hər bir sifarişin sürətli və təhlükəsiz şəkildə qapınıza
+              çatdırılması.
+            </p>
+          </article>
+        </div>
+
+        <div class="container collection-box" style="padding: 34px">
+          <div style="text-align: center; margin-bottom: 22px">
+            <h2 class="brand-serif" style="font-size: 50px; margin: 0 0 8px">
+              Seçilmiş Kolleksiya
+            </h2>
+            <p class="muted2" style="margin: 0">
+              Müasir stilinizə uyğun, ən çox bəyənilən məhsulları kəşf edin.
+            </p>
+          </div>
+
+          <div class="shop-layout">
+            <aside class="filters">
+              <h3>Axtarış</h3>
+              <div class="search-wrap">
+                <span class="search-ico">⌕</span>
+                <input id="searchInput" placeholder="Məhsul axtar..." />
+              </div>
+              <h3>Kateqoriya</h3>
+              <select id="categorySelect"></select>
+              <h3>Qiymət</h3>
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px"
+              >
+                <input id="minPrice" type="number" placeholder="Min" />
+                <input id="maxPrice" type="number" placeholder="Max" />
+              </div>
+              <div class="filter-actions">
+                <select id="sortSelect">
+                  <option value="featured">Sıralama</option>
+                  <option value="price_asc">Ucuzdan bahaya</option>
+                  <option value="price_desc">Bahadan ucuza</option>
+                </select>
+                <button id="resetFiltersBtn" class="btn" style="width: 100%">
+                  Filtrləri təmizlə
+                </button>
+              </div>
+            </aside>
+            <div>
+              <div class="sort-bar">
+                <span id="resultCount" class="muted2">0 nəticə</span>
+              </div>
+              <div id="productsGrid"></div>
+              <div
+                id="emptyState"
+                class="hidden"
+                style="padding: 32px; text-align: center"
+              >
+                <p class="muted2">Heç bir məhsul tapılmadı.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="promo">
+        <h2 class="brand-serif" style="font-size: 52px; margin: 0 0 14px">
+          İdeal Aksesuarını Kəşf Et
+        </h2>
+        <p style="margin: 0 0 24px; opacity: 0.92">
+          Gündəlik sadəlikdən tutmuş xüsusi günlərin parıltısına qədər — yeni
+          favoritinizi kəşf edin.
+        </p>
+        <a class="pill-btn light"  href="/src/pages/about.html">Explore Us →</a>
+      </section>
+    </main>
+
+    <div id="drawerBackdrop" class="backdrop z-[1500]"></div>
+    <aside id="cartDrawer" class="p-6 flex flex-col">
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-2xl font-bold text-white">
+          Səbət
+          <span
+            id="cartSub"
+            class="text-sm font-normal text-slate-500 ml-2"
+          ></span>
+        </h2>
+        <button
+          id="closeCartBtn"
+          class="p-2 hover:bg-white/10 rounded-full transition-colors"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div
+        id="cartItems"
+        class="flex-1 overflow-y-auto space-y-4 pr-2 custom-scrollbar"
+      ></div>
+
+      <div
+        id="cartEmpty"
+        class="hidden text-center py-20 flex-1 flex flex-col justify-center"
+      >
+        <p class="text-slate-500 mb-6">Səbətiniz hələ ki boşdur.</p>
+        <button
+          id="startShoppingBtn"
+          class="bg-white/5 border border-white/10 px-6 py-3 rounded-xl hover:bg-white/10"
+        >
+          Alış-verişə davam et
+        </button>
+      </div>
+
+      <div class="mt-auto pt-8 border-t border-white/5 space-y-4">
+        <div class="flex justify-between text-sm">
+          <span class="text-slate-500">Ara cəm:</span
+          ><span id="cartSubtotal" class="font-medium">0.00 ₼</span>
+        </div>
+        <div class="flex justify-between text-xl font-bold text-white">
+          <span>Toplam:</span
+          ><span id="cartTotal" class="text-blue-500">0.00 ₼</span>
+        </div>
+        <button
+          id="checkoutBtn"
+          class="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold shadow-xl shadow-blue-600/20 hover:bg-blue-700"
+        >
+          Checkout
+        </button>
+        <button
+          id="clearCartBtn"
+          class="w-full text-xs text-slate-500 hover:text-red-400 py-2"
+        >
+          Səbəti təmizlə
+        </button>
+      </div>
+    </aside>
+
+    <div
+      id="toastWrap"
+      class="fixed top-8 right-8 z-[3000] pointer-events-none"
+    >
+      <div
+        id="toast"
+        class="hidden glass p-5 rounded-2xl shadow-2xl border border-white/10 flex items-center gap-4 min-w-[320px] pointer-events-auto animate-slide-in"
+      >
+        <div
+          id="toastIcon"
+          class="w-10 h-10 bg-blue-500/20 text-blue-500 rounded-full flex items-center justify-center text-xl"
+        ></div>
+        <div>
+          <div id="toastTitle" class="text-sm font-bold text-white"></div>
+          <div id="toastMsg" class="text-xs text-slate-400 mt-1"></div>
+        </div>
+        <button id="toastClose" class="ml-auto text-slate-500 hover:text-white">
+          &times;
+        </button>
+      </div>
+    </div>
+
+    <div id="confirmBackdrop" class="backdrop">
+      <div
+        class="glass p-8 rounded-[32px] border border-white/10 max-w-sm w-full text-center"
+      >
+        <div
+          class="w-16 h-16 bg-red-500/20 text-red-500 rounded-full flex items-center justify-center text-3xl mx-auto mb-6"
+        >
+          !
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Məhsul Silinsin?</h3>
+        <p class="text-slate-400 text-sm mb-8">
+          Bu əməliyyat geri qaytarıla bilməz. Davam etmək istəyirsiniz?
+        </p>
+        <div class="flex gap-4">
+          <button
+            id="confirmCancel"
+            class="flex-1 px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white font-medium transition-colors"
+          >
+            Ləğv et
+          </button>
+          <button
+            id="confirmOk"
+            class="flex-1 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold shadow-lg shadow-red-600/20 transition-all"
+          >
+            Bəli, Sil
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="editProductBackdrop" class="backdrop">
+      <div
+        class="glass p-8 rounded-[32px] border border-white/10 max-w-xl w-full text-left"
+      >
+        <h3 class="text-xl font-bold text-white mb-6">Məhsulu redaktə et</h3>
+        <form id="editProductForm" class="grid grid-cols-1 gap-4">
+          <input type="hidden" id="editProdId" />
+          <input
+            type="text"
+            id="editProdName"
+            placeholder="Məhsul adı"
+            class="bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-blue-500 outline-none"
+            required
+          />
+          <input
+            type="number"
+            id="editProdPrice"
+            placeholder="Qiymət"
+            class="bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-blue-500 outline-none"
+            required
+          />
+          <input
+            type="number"
+            id="editProdStock"
+            placeholder="Stok"
+            class="bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-blue-500 outline-none"
+            required
+          />
+          <div class="flex justify-end gap-3">
+            <button
+              type="button"
+              id="editProductCancel"
+              class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10"
+            >
+              Ləğv
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold"
+            >
+              Yadda saxla
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="productBackdrop" class="backdrop">
+      <div
+        class="modal max-w-4xl p-0 overflow-hidden flex flex-col md:flex-row min-h-[500px]"
+      >
+        <div
+          class="md:w-1/2 bg-black/40 p-8 flex flex-col items-center justify-center relative"
+        >
+          <img
+            id="pmImage"
+            class="max-w-full h-72 object-contain transition-transform hover:scale-105 duration-500"
+            src=""
+            alt=""
+          />
+          <div id="pmThumbs" class="flex gap-3 mt-8"></div>
+          <div
+            id="pmRatingChip"
+            class="absolute top-6 left-6 bg-yellow-500/20 text-yellow-500 px-3 py-1 rounded-full text-xs font-black"
+          ></div>
+        </div>
+        <div class="md:w-1/2 p-10 flex flex-col">
+          <button
+            id="closeProductModal"
+            class="absolute top-6 right-6 text-slate-500 hover:text-white text-3xl"
+          >
+            &times;
+          </button>
+          <div
+            id="pmMeta"
+            class="text-blue-500 text-xs font-bold uppercase tracking-widest mb-2"
+          ></div>
+          <h2
+            id="pmTitle"
+            class="text-3xl font-black text-white leading-tight mb-4"
+          ></h2>
+          <div id="pmPrice" class="text-3xl font-bold text-white mb-2"></div>
+          <div
+            id="pmStock"
+            class="text-xs font-bold text-slate-500 mb-8 uppercase tracking-widest"
+          ></div>
+          <div class="flex-1">
+            <h4
+              class="text-xs font-bold text-slate-500 uppercase mb-3 tracking-widest"
+            >
+              Texniki Özəlliklər
+            </h4>
+            <ul id="pmSpecs" class="space-y-2 text-sm text-slate-400"></ul>
+          </div>
+          <button
+            id="pmAddBtn"
+            class="w-full bg-blue-600 text-white py-5 rounded-2xl font-bold shadow-xl shadow-blue-600/20 hover:bg-blue-700 mt-8"
+          >
+            Səbətə Əlavə Et
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <div
+            class="brand-serif"
+            style="font-size: 30px; margin-bottom: 8px; color: #fff"
+          >
+            iShine Accessories
+          </div>
+          <p style="color: #a7a7a7; max-width: 320px">
+            Gündəlik və xüsusi günlər üçün zərif aksesuarlar. Parıldamaq sənin
+            stilindir! ✨
+          </p>
+        </div>
+        <div>
+          <h4 class="font-bold">Mağaza</h4>
+          <a href="#">Üzüklər</a><a href="#">Boyunbağılar</a
+          ><a href="#">Sırğalar</a><a href="#">Qolbaqlar</a
+          ><a href="#">Saatlar</a>
+        </div>
+        <div>
+          <h4 class="font-bold">Müştəri Xidmətləri</h4>
+          <a href="#">Əlaqə</a><a href="#">Çatdırılma</a
+          ><a href="#">Qaytarma Şərtləri</a>
+        </div>
+        <div>
+          <h4 class="font-bold">Connect</h4>
+          <a
+            href="https://www.instagram.com/ishine.accessories?igsh=MW1ieTZlNmFkcGgwbQ=="
+            >Instagram</a
+          >
+        </div>
+      </div>
+      <div
+        class="container"
+        style="
+          border-top: 1px solid #26272c;
+          padding: 16px 0 26px;
+          color: #888;
+          text-align: center;
+        "
+      >
+        y© <span id="year">2026</span> iShine Accessories. Bütün hüquqlar
+        qorunur.
+      </div>
+    </footer>
+
+    <script type="module" src="./src/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="az">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>iShine | Profil</title>
+    <style>
+      :root {
+        --bg: #f3f3f3;
+        --surface: #ffffff;
+        --text: #0f172a;
+        --muted: #6b7280;
+        --line: #e5e7eb;
+        --footer: #151b29;
+      }
+
+      [data-theme="dark"] {
+        --bg: #0a0a0a;
+        --surface: #151515;
+        --text: #f5f5f5;
+        --muted: #a3a3a3;
+        --line: #2a2a2a;
+        --footer: #0f1117;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        min-height: 100vh;
+      }
+
+      body {
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        transition: background-color 0.3s, color 0.3s;
+      }
+
+      .container {
+        width: min(1140px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--surface);
+        border-bottom: 1px solid var(--line);
+        transition: background-color 0.3s, border-color 0.3s;
+      }
+
+      .header-content {
+        height: 112px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo img {
+        width: 128px;
+        height: auto;
+        display: block;
+      }
+
+      .main-nav {
+        display: flex;
+        gap: 34px;
+        font-size: 14px;
+      }
+
+      .main-nav a {
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+
+      .main-nav a:hover,
+      .main-nav a.active {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .icon-btn {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        background: var(--line);
+        color: var(--text);
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .icon-btn:hover {
+        border-color: var(--muted);
+        background: var(--muted);
+        color: var(--surface);
+      }
+
+      /* Main */
+      main {
+        flex: 1;
+        padding: 40px 0;
+      }
+
+      .profile-head {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        margin-bottom: 40px;
+      }
+
+      .avatar {
+        width: 112px;
+        height: 112px;
+        border-radius: 50%;
+        background: var(--line);
+        border: 3px solid var(--line);
+        display: grid;
+        place-items: center;
+        font-size: 48px;
+        font-weight: 700;
+        color: var(--text);
+        flex-shrink: 0;
+      }
+
+      .profile-head h1 {
+        margin: 0;
+        font-size: 52px;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      .profile-head p {
+        margin: 12px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      /* Cards Grid */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        margin-bottom: 26px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        padding: 32px 38px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s;
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+
+      .card-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .card-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+
+      .card-title {
+        margin: 0;
+        color: var(--text);
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .watermark {
+        color: var(--muted);
+        opacity: 0.3;
+        width: 80px;
+        height: 80px;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .row:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .label {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .value {
+        color: var(--text);
+        font-weight: 700;
+        text-align: right;
+        font-size: 14px;
+      }
+
+      .account-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        padding: 32px 38px;
+      }
+
+      .account-title {
+        margin: 0 0 24px;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 12px 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.2s;
+      }
+
+      .btn:hover {
+        background: var(--line);
+        border-color: var(--muted);
+      }
+
+      .btn-danger {
+        color: #e02727;
+        border-color: #efb7b7;
+      }
+
+      .btn-danger:hover {
+        background: rgba(224, 39, 39, 0.1);
+      }
+
+      .error {
+        color: #b91c1c;
+        background: rgba(185, 28, 28, 0.1);
+        border: 1px solid rgba(185, 28, 28, 0.3);
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 18px;
+        font-size: 14px;
+      }
+
+      /* Modal */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 90;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+      }
+
+      .modal-box {
+        width: min(520px, 92vw);
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+
+      .modal-title {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .modal-subtitle {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .modal-warning {
+        background: rgba(224, 39, 39, 0.1);
+        border: 1px solid rgba(224, 39, 39, 0.3);
+        color: #e02727;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      /* Footer */
+      .site-footer {
+        background: var(--footer);
+        color: #abb1bc;
+      }
+
+      .footer-content {
+        text-align: center;
+        padding: 24px;
+        font-size: 14px;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .main-nav {
+          display: none;
+        }
+
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-head {
+          gap: 16px;
+        }
+
+        .profile-head h1 {
+          font-size: 36px;
+        }
+
+        .container {
+          width: min(100%, calc(100% - 24px));
+          padding: 0 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      // Əsas səhifədən seçilən temayı oxu
+      const savedTheme = localStorage.getItem("shophub_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    </script>
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="container header-content">
+        <a href="/" class="logo">
+          <img src="/src/assets/ishine-icon-transparent.png" alt="iShine" />
+        </a>
+
+        <nav class="main-nav">
+          <a href="/#shop">Mağaza</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="icon-btn" href="/src/pages/profile.html" aria-label="Profil">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4" /><path d="M5.5 21a6.5 6.5 0 0 1 13 0" /></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main>
+      <div class="container">
+        <!-- Profile Head -->
+        <section class="profile-head">
+          <div class="avatar" id="avatar">G</div>
+          <div>
+            <h1>Profil</h1>
+            <p id="userEmail">gulendam@gmail.com</p>
+          </div>
+        </section>
+
+        <div id="errorMsg" class="error" style="display: none;"></div>
+
+        <!-- Cards -->
+        <section class="cards-grid">
+          <!-- Personal Data -->
+          <article class="card">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4" /><path d="M5.5 21a6.5 6.5 0 0 1 13 0" /></svg>
+                </span>
+                <h2 class="card-title">Şəxsi Məlumatlar</h2>
+              </div>
+              <svg class="watermark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="7" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+            </div>
+            <div id="profileInfo">
+              <div class="row">
+                <span class="label">İstifadəçi ID</span>
+                <span class="value">Yüklənir...</span>
+              </div>
+              <div class="row">
+                <span class="label">Email</span>
+                <span class="value">Yüklənir...</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Security -->
+          <article class="card">
+            <div class="card-head">
+              <div class="card-title-wrap">
+                <span class="card-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 7v6c0 5 3 8 8 9 5-1 8-4 8-9V7z" /><path d="m9 12 2 2 4-4" /></svg>
+                </span>
+                <h2 class="card-title">Təhlükəsizlik</h2>
+              </div>
+              <svg class="watermark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3 4 7v6c0 5 3 8 8 9 5-1 8-4 8-9V7z" /><path d="m9 12 2 2 4-4" /></svg>
+            </div>
+            <div class="row">
+              <span class="label">Şifrə</span>
+              <span class="value">••••••••</span>
+            </div>
+            <div class="row">
+              <span class="label">Son dəyişmə</span>
+              <span class="value" id="passwordChanged">Məlum deyil</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Account -->
+        <section class="account-card">
+          <h2 class="account-title">Hesab</h2>
+          <div class="actions">
+            <button class="btn" onclick="logout()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 16-4-4 4-4" /><path d="M5 12h12" /><path d="M15 4h4v16h-4" /></svg>
+              Çıxış
+            </button>
+            <button class="btn btn-danger" onclick="openDeleteModal()">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /></svg>
+              Hesabı sil
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Delete Modal -->
+    <div id="deleteModal" class="modal-overlay">
+      <div class="modal-box">
+        <h2 class="modal-title">⚠️ Hesabı silmək</h2>
+        <p class="modal-subtitle">Bu əməliyyat geri qaytarıla bilməz.</p>
+        <p style="color: var(--muted); margin: 0 0 12px; font-size: 14px;">Hesabınız silinəcəksə, bütün məlumatınız və sifarişləriniz silindi ləbi olacaq.</p>
+        <div class="modal-warning">⚠️ 30 gün ərzində bütün məlumatlar sistem-dən tamamilə silinəcək</div>
+        <div class="modal-actions">
+          <button class="btn" onclick="closeDeleteModal()">Ləğv et</button>
+          <button class="btn btn-danger" onclick="confirmDelete()">Silməyi təsdiq et</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm Delete Modal -->
+    <div id="confirmDeleteModal" class="modal-overlay">
+      <div class="modal-box">
+        <h2 class="modal-title">🔒 Final təsdiq</h2>
+        <p class="modal-subtitle">Əmin olduğunuzu yenidən təsdiq edin</p>
+        <p style="color: var(--muted); margin: 0 0 20px; font-size: 14px;">Bu əməliyyat <strong>tam olaraq geri qaytarıla bilməz</strong>. Davam etmək istəyirsiniz?</p>
+        <div class="modal-actions">
+          <button class="btn" onclick="closeConfirmDeleteModal()">Ləğv et</button>
+          <button class="btn btn-danger" id="deleteBtn" onclick="performDelete()">Həqiqətən sil</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-content">© <span id="year">2026</span> iShine Accessories. Bütün hüquqlar qorunur.</div>
+    </footer>
+
+    <script type="module">
+      import { me, deleteAccount, logout as authLogout } from "/src/js/services/auth.service.js";
+
+      async function loadProfile() {
+        try {
+          const user = await me();
+          document.getElementById("userEmail").textContent = user.email;
+          document.getElementById("avatar").textContent = user.email.charAt(0).toUpperCase();
+
+          document.getElementById("profileInfo").innerHTML = `
+            <div class="row">
+              <span class="label">İstifadəçi ID</span>
+              <span class="value">${user.id}</span>
+            </div>
+            <div class="row">
+              <span class="label">Email</span>
+              <span class="value">${user.email}</span>
+            </div>
+          `;
+        } catch (error) {
+          const errorDiv = document.getElementById("errorMsg");
+          errorDiv.textContent = error.message || "Profil yükləmə xətası";
+          errorDiv.style.display = "block";
+          setTimeout(() => {
+            window.location.href = "/src/pages/auth/login.html";
+          }, 2000);
+        }
+      }
+
+      window.openDeleteModal = () => document.getElementById("deleteModal").classList.add("active");
+      window.closeDeleteModal = () => document.getElementById("deleteModal").classList.remove("active");
+      window.closeConfirmDeleteModal = () => document.getElementById("confirmDeleteModal").classList.remove("active");
+
+      window.confirmDelete = () => {
+        document.getElementById("deleteModal").classList.remove("active");
+        document.getElementById("confirmDeleteModal").classList.add("active");
+      };
+
+      window.performDelete = async () => {
+        const btn = document.getElementById("deleteBtn");
+        btn.disabled = true;
+        btn.textContent = "Silinir...";
+        try {
+          await deleteAccount();
+          setTimeout(() => {
+            window.location.href = "/";
+          }, 1000);
+        } catch (error) {
+          alert("Xəta: " + (error.message || "Hesab silmə uğursuz oldu"));
+          btn.disabled = false;
+          btn.textContent = "Həqiqətən sil";
+          document.getElementById("confirmDeleteModal").classList.remove("active");
+        }
+      };
+
+      window.logout = () => {
+        authLogout();
+        window.location.href = "/";
+      };
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+      loadProfile();
+    </script>
+  </body>
+</html>
